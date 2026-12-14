@@ -5,10 +5,9 @@ const ICON = `${import.meta.env.BASE_URL}icon-512.png`
 export default function Home({ sessions, onNew, onResume, onDelete }) {
   return (
     <div className="home-screen">
-      <div className="home-hero">
-        <img className="home-icon" src={ICON} alt="" width="132" height="132" />
-        <h1 className="home-title">Hollywood <span>Gin</span></h1>
-        <div className="deco-rule home-rule"><span>◆</span></div>
+      <div className="home-hero top-bar">
+        <img className="home-icon" src={ICON} alt="" width="108" height="108" />
+        <h1 className="home-title">Hollywood Gin</h1>
       </div>
 
       <div className="home-body">

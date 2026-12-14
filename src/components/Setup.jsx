@@ -13,11 +13,14 @@ export default function Setup({ onStart, onBack }) {
 
   return (
     <div className="setup-screen">
-      <div className="setup-card">
-        <button type="button" className="btn-ghost setup-back" onClick={onBack}>← Back</button>
-        <h1 className="setup-title">New Game</h1>
-        <div className="deco-rule setup-rule"><span>◆</span></div>
-        <form onSubmit={handleStart} className="setup-form">
+      <header className="top-bar">
+        <div className="bar-row">
+          <button type="button" className="btn-ghost btn-exit" onClick={onBack}>← Back</button>
+          <h1 className="board-title">New Game</h1>
+          <span />
+        </div>
+      </header>
+      <form onSubmit={handleStart} className="setup-form">
           <div className="field-group">
             <label className="field-label" htmlFor="game-name">Game Name</label>
             <input
@@ -61,8 +64,7 @@ export default function Setup({ onStart, onBack }) {
             />
           </div>
           <button type="submit" className="btn-primary btn-lg">Start Game</button>
-        </form>
-      </div>
+      </form>
     </div>
   )
 }

@@ -24,10 +24,12 @@ export default function GameBoard({ players, sessionName, games, handLog, p1Leve
 
   return (
     <div className="board">
-      <header className="board-header">
-        <button className="btn-ghost btn-exit" onClick={onExit}>← Exit</button>
-        <span className="board-title">{sessionName}</span>
-        <span className="hand-counter">Hand {handLog.length}</span>
+      <header className="board-header top-bar">
+        <div className="bar-row">
+          <button className="btn-ghost btn-exit" onClick={onExit}>← Exit</button>
+          <span className="board-title">{sessionName}</span>
+          <span className="hand-counter">Hand {handLog.length}</span>
+        </div>
       </header>
 
       <div className="columns-wrap">
