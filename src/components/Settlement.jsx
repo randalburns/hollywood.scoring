@@ -26,7 +26,7 @@ export default function Settlement({ games, handLog, players }) {
 
         {skunked.length > 0 && (
           <div className="settle-skunk-note">
-            {skunked.join(', ')} skunked — boxes 50 pts, wins 200 pts
+            {skunked.join(', ')} skunked — game score, boxes and bonus doubled
           </div>
         )}
 

@@ -53,12 +53,14 @@ export function settle(games, handLog) {
   const skunked = []
 
   games.forEach((game, i) => {
+    // A skunk (the loser never scored on that street) doubles everything:
+    // game score, boxes and the game bonus
     const isSkunk = game.p1 === 0 || game.p2 === 0
     const mult = isSkunk ? 2 : 1
     if (isSkunk) skunked.push(STREET_NAMES[i])
 
-    rows.score[0] += game.p1
-    rows.score[1] += game.p2
+    rows.score[0] += game.p1 * mult
+    rows.score[1] += game.p2 * mult
     for (const h of handLog) {
       if (h.activeSlots.includes(i)) rows.boxes[h.winner] += BOX_BONUS * mult
     }
