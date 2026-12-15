@@ -1,6 +1,7 @@
 // Hollywood Gin: three games ("streets") scored at once. A player's first
 // winning hand counts on 1st Street only, the second on 1st and 2nd, and every
 // hand after that on all three. A street closes when either player reaches 100.
+// A player whose next street has already closed starts on the next open one.
 
 export const TARGET = 100
 export const STREET_NAMES = ['1st Street', '2nd Street', '3rd Street']
@@ -18,7 +19,14 @@ export function replayLog(hands) {
   const handLog = []
 
   for (const { winner, points } of hands) {
-    const level = Math.min(levels[winner] + 1, games.length)
+    // Each win brings the player onto one more street. If that street has
+    // already closed, they move on to the next open one instead, so a win
+    // is never wasted on a finished street.
+    let level = levels[winner]
+    if (level < games.length) {
+      level++
+      while (level < games.length && games[level - 1].done) level++
+    }
     levels[winner] = level
     const activeSlots = []
     games.forEach((g, i) => {
