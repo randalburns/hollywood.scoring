@@ -54,13 +54,9 @@ export default function GameBoard({ players, sessionName, games, handLog, p1Leve
       <div className="bottom-spacer" />
 
       <div className="bottom-bar">
-        <button
-          className="btn-primary btn-add-hand"
-          onClick={() => setSheet('new')}
-          disabled={allDone}
-        >
-          {allDone ? 'Game Over' : '+ Add Hand'}
-        </button>
+        {allDone
+          ? <button className="btn-primary btn-add-hand" onClick={onExit}>Done</button>
+          : <button className="btn-primary btn-add-hand" onClick={() => setSheet('new')}>+ Add Hand</button>}
       </div>
 
       {(sheet === 'new' || editing) && (
