@@ -139,8 +139,7 @@
   margin-bottom: 6px;
 }
 
-.field-input,
-.points-input {
+.field-input {
   width: 100%;
   padding: 13px 14px;
   border: 2px solid var(--border);
@@ -149,8 +148,7 @@
   background: var(--surface);
   transition: border-color 0.15s;
 }
-.field-input:focus,
-.points-input:focus { outline: none; border-color: var(--aqua); }
+.field-input:focus { outline: none; border-color: var(--aqua); }
 
 /* ── Top bar contents (game board and setup) ──── */
 .bar-row {
@@ -455,7 +453,7 @@
   color: var(--text);
 }
 
-.entry-section { margin-bottom: 20px; }
+.entry-section { margin-bottom: 16px; }
 
 .toggle-group {
   display: grid;
@@ -479,12 +477,36 @@
 .toggle-btn.p1.active { background: var(--p1); border-color: var(--p1); color: #fff; }
 .toggle-btn.p2.active { background: var(--p2); border-color: var(--p2); color: #fff; }
 
-.points-input {
-  font-size: 40px;
+.points-display {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 38px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  text-align: center;
+  margin-bottom: 10px;
 }
+.points-empty { color: var(--border); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.keypad-btn {
+  height: 50px;
+  border-radius: var(--radius-sm);
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--surface2);
+  color: var(--text);
+  touch-action: manipulation;
+}
+.keypad-btn:active { background: var(--border); }
+.keypad-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
 .sheet-actions {
   display: grid;
